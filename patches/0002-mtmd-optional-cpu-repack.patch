@@ -1,0 +1,75 @@
+diff --git a/tools/mtmd/mtmd-model.cpp b/tools/mtmd/mtmd-model.cpp
+index b719306..69f8d1e 100644
+--- a/tools/mtmd/mtmd-model.cpp
++++ b/tools/mtmd/mtmd-model.cpp
+@@ -4725,6 +4725,49 @@ struct mtmd_model_loader {
+                 total_data_size += ggml_nbytes(t);
+             }
+ 
++            // optional: put 2D matmul weights in the CPU repack buffer (MTMD_CPU_REPACK=1), as llama does for text weights
++            const char * want_repack = getenv("MTMD_CPU_REPACK");
++            if (!no_alloc && want_repack && atoi(want_repack) && ggml_backend_buft_is_host(buft)) {
++                ggml_backend_dev_t cpu_dev = ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_CPU);
++                ggml_backend_buffer_type_t rbuft = nullptr;
++                auto get_extra = (ggml_backend_dev_get_extra_bufts_t)
++                    ggml_backend_reg_get_proc_address(ggml_backend_dev_backend_reg(cpu_dev), "ggml_backend_dev_get_extra_bufts");
++                for (ggml_backend_buffer_type_t * b = get_extra ? get_extra(cpu_dev) : nullptr; b && *b; ++b) {
++                    if (strcmp(ggml_backend_buft_name(*b), "CPU_REPACK") == 0) {
++                        rbuft = *b;
++                    }
++                }
++                if (rbuft) {
++                    ggml_backend_buffer_ptr dummy(ggml_backend_buft_alloc_buffer(rbuft, 0));
++                    const size_t align = ggml_backend_buft_get_alignment(rbuft);
++                    std::vector<ggml_tensor *> sel;
++                    size_t total = align;
++                    for (ggml_tensor * t = ggml_get_first_tensor(model.ctx_data.get()); t; t = ggml_get_next_tensor(model.ctx_data.get(), t)) {
++                        if (ggml_n_dims(t) != 2) {
++                            continue;
++                        }
++                        ggml_init_params ip = { 4*ggml_tensor_overhead(), NULL, true };
++                        ggml_context_ptr tmp(ggml_init(ip));
++                        ggml_tensor * w = ggml_dup_tensor(tmp.get(), t);
++                        w->buffer = dummy.get();
++                        ggml_tensor * x = ggml_new_tensor_2d(tmp.get(), GGML_TYPE_F32, t->ne[0], 64);
++                        if (ggml_backend_dev_supports_op(cpu_dev, ggml_mul_mat(tmp.get(), w, x))) {
++                            sel.push_back(t);
++                            total += GGML_PAD(ggml_backend_buft_get_alloc_size(rbuft, t), align);
++                        }
++                    }
++                    if (!sel.empty()) {
++                        model.buf_repack.reset(ggml_backend_buft_alloc_buffer(rbuft, total));
++                        ggml_backend_buffer_set_usage(model.buf_repack.get(), GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
++                        ggml_tallocr ta = ggml_tallocr_new(model.buf_repack.get());
++                        for (ggml_tensor * t : sel) {
++                            ggml_tallocr_alloc(&ta, t);
++                        }
++                        LOG_INF("%s: %zu weights in %s (%.2f MiB)\n", __func__, sel.size(), ggml_backend_buft_name(rbuft), total/1024.0/1024.0);
++                    }
++                }
++            }
++
+             // alloc memory and offload data
+             model.buf.reset(ggml_backend_alloc_ctx_tensors_from_buft(model.ctx_data.get(), buft));
+             ggml_backend_buffer_set_usage(model.buf.get(), GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
+@@ -4742,7 +4785,7 @@ struct mtmd_model_loader {
+                         throw std::runtime_error(mtmd_format("%s: failed to seek for tensor %s\n", __func__, t->name));
+                     }
+                     size_t num_bytes = ggml_nbytes(cur);
+-                    if (ggml_backend_buft_is_host(buft)) {
++                    if (ggml_backend_buffer_is_host(cur->buffer)) {
+                         // for the CPU and Metal backend, we can read directly into the tensor
+                         fin.read(reinterpret_cast<char *>(cur->data), num_bytes);
+                     } else {
+diff --git a/tools/mtmd/mtmd-model.h b/tools/mtmd/mtmd-model.h
+index a22c03c..bfc60f4 100644
+--- a/tools/mtmd/mtmd-model.h
++++ b/tools/mtmd/mtmd-model.h
+@@ -1280,6 +1280,7 @@ struct mtmd_model {
+     // weights
+     ggml_context_ptr        ctx_data;
+     ggml_backend_buffer_ptr buf;
++    ggml_backend_buffer_ptr buf_repack; // MTMD_CPU_REPACK=1: matmul weights in the CPU repack buffer
+     std::map<ggml_backend_dev_t, size_t> mem_weights;
+ 
+     // embeddings

@@ -1,0 +1,531 @@
+# test-q3k-repack on Pixel 9a (Tensor G4), 4 threads on cpu4-7, 2026-12-19
+# built from llama.cpp 26c4f74 + patches/0001 + patches/0002, NDK 27.2, android-28
+# also checked: GGML_Q3K_KB/KB8 = 0 and negative, and GGML_Q3K_NO_I8MM=1 + GGML_Q3K_KB=0: 65 of 65 OK each, no hang
+== i8mm ROWS_MIN=2
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+K= 1024 N= 3584 T=  1 max|ref|=2.438 max|diff|=2.38e-07 rel=9.78e-08 OK (repack 1.59 ms)
+K= 1024 N= 3584 T=  2 max|ref|=2.577 max|diff|=0 rel=0.00e+00 OK (repack 0.67 ms)
+K= 1024 N= 3584 T=  3 max|ref|=2.422 max|diff|=0 rel=0.00e+00 OK (repack 0.46 ms)
+K= 1024 N= 3584 T=  4 max|ref|=2.514 max|diff|=0 rel=0.00e+00 OK (repack 0.43 ms)
+K= 1024 N= 3584 T=  5 max|ref|=2.742 max|diff|=0 rel=0.00e+00 OK (repack 0.54 ms)
+K= 1024 N= 3584 T=  7 max|ref|=2.674 max|diff|=0 rel=0.00e+00 OK (repack 0.49 ms)
+K= 1024 N= 3584 T=  8 max|ref|=2.474 max|diff|=0 rel=0.00e+00 OK (repack 0.72 ms)
+K= 1024 N= 3584 T= 12 max|ref|=2.708 max|diff|=0 rel=0.00e+00 OK (repack 0.67 ms)
+K= 1024 N= 3584 T= 28 max|ref|=3.156 max|diff|=0 rel=0.00e+00 OK (repack 8.47 ms)
+K= 1024 N= 3584 T= 32 max|ref|=2.857 max|diff|=0 rel=0.00e+00 OK (repack 0.76 ms)
+K= 1024 N= 3584 T= 51 max|ref|=3.098 max|diff|=0 rel=0.00e+00 OK (repack 1.87 ms)
+K= 1024 N= 3584 T= 67 max|ref|=2.974 max|diff|=0 rel=0.00e+00 OK (repack 1.59 ms)
+K= 1024 N= 3584 T=128 max|ref|=2.897 max|diff|=0 rel=0.00e+00 OK (repack 2.13 ms)
+K= 3584 N= 1024 T=  1 max|ref|=4.144 max|diff|=4.77e-07 rel=1.15e-07 OK (repack 0.36 ms)
+K= 3584 N= 1024 T=  2 max|ref|=4.374 max|diff|=0 rel=0.00e+00 OK (repack 0.40 ms)
+K= 3584 N= 1024 T=  3 max|ref|=4.099 max|diff|=0 rel=0.00e+00 OK (repack 0.42 ms)
+K= 3584 N= 1024 T=  4 max|ref|=4.557 max|diff|=0 rel=0.00e+00 OK (repack 0.36 ms)
+K= 3584 N= 1024 T=  5 max|ref|=4.136 max|diff|=0 rel=0.00e+00 OK (repack 2.58 ms)
+K= 3584 N= 1024 T=  7 max|ref|=4.993 max|diff|=0 rel=0.00e+00 OK (repack 0.52 ms)
+K= 3584 N= 1024 T=  8 max|ref|=4.648 max|diff|=0 rel=0.00e+00 OK (repack 0.72 ms)
+K= 3584 N= 1024 T= 12 max|ref|=4.989 max|diff|=0 rel=0.00e+00 OK (repack 2.89 ms)
+K= 3584 N= 1024 T= 28 max|ref|=5.127 max|diff|=0 rel=0.00e+00 OK (repack 0.76 ms)
+K= 3584 N= 1024 T= 32 max|ref|=4.667 max|diff|=0 rel=0.00e+00 OK (repack 7.48 ms)
+K= 3584 N= 1024 T= 51 max|ref|=4.905 max|diff|=0 rel=0.00e+00 OK (repack 1.29 ms)
+K= 3584 N= 1024 T= 67 max|ref|=5.106 max|diff|=0 rel=0.00e+00 OK (repack 1.47 ms)
+K= 3584 N= 1024 T=128 max|ref|=5.26 max|diff|=0 rel=0.00e+00 OK (repack 2.37 ms)
+K= 1024 N= 6144 T=  1 max|ref|=2.375 max|diff|=2.38e-07 rel=1.00e-07 OK (repack 0.58 ms)
+K= 1024 N= 6144 T=  2 max|ref|=2.771 max|diff|=0 rel=0.00e+00 OK (repack 0.70 ms)
+K= 1024 N= 6144 T=  3 max|ref|=2.562 max|diff|=0 rel=0.00e+00 OK (repack 0.66 ms)
+K= 1024 N= 6144 T=  4 max|ref|=2.48 max|diff|=0 rel=0.00e+00 OK (repack 0.50 ms)
+K= 1024 N= 6144 T=  5 max|ref|=2.699 max|diff|=0 rel=0.00e+00 OK (repack 7.88 ms)
+K= 1024 N= 6144 T=  7 max|ref|=2.76 max|diff|=0 rel=0.00e+00 OK (repack 0.67 ms)
+K= 1024 N= 6144 T=  8 max|ref|=2.699 max|diff|=0 rel=0.00e+00 OK (repack 1.15 ms)
+K= 1024 N= 6144 T= 12 max|ref|=2.96 max|diff|=0 rel=0.00e+00 OK (repack 2.04 ms)
+K= 1024 N= 6144 T= 28 max|ref|=2.876 max|diff|=0 rel=0.00e+00 OK (repack 1.32 ms)
+K= 1024 N= 6144 T= 32 max|ref|=3.085 max|diff|=0 rel=0.00e+00 OK (repack 1.27 ms)
+K= 1024 N= 6144 T= 51 max|ref|=2.873 max|diff|=0 rel=0.00e+00 OK (repack 1.72 ms)
+K= 1024 N= 6144 T= 67 max|ref|=3.079 max|diff|=0 rel=0.00e+00 OK (repack 8.82 ms)
+K= 1024 N= 6144 T=128 max|ref|=3.096 max|diff|=0 rel=0.00e+00 OK (repack 3.79 ms)
+K=  256 N=    8 T=  1 max|ref|=0.5928 max|diff|=0 rel=0.00e+00 OK (repack 0.39 ms)
+K=  256 N=    8 T=  2 max|ref|=0.6063 max|diff|=0 rel=0.00e+00 OK (repack 0.22 ms)
+K=  256 N=    8 T=  3 max|ref|=0.6021 max|diff|=0 rel=0.00e+00 OK (repack 7.21 ms)
+K=  256 N=    8 T=  4 max|ref|=0.6332 max|diff|=0 rel=0.00e+00 OK (repack 0.62 ms)
+K=  256 N=    8 T=  5 max|ref|=0.7532 max|diff|=0 rel=0.00e+00 OK (repack 0.32 ms)
+K=  256 N=    8 T=  7 max|ref|=0.8445 max|diff|=0 rel=0.00e+00 OK (repack 1.35 ms)
+K=  256 N=    8 T=  8 max|ref|=0.7539 max|diff|=0 rel=0.00e+00 OK (repack 0.43 ms)
+K=  256 N=    8 T= 12 max|ref|=0.7764 max|diff|=0 rel=0.00e+00 OK (repack 0.30 ms)
+K=  256 N=    8 T= 28 max|ref|=0.7718 max|diff|=0 rel=0.00e+00 OK (repack 0.35 ms)
+K=  256 N=    8 T= 32 max|ref|=0.8648 max|diff|=0 rel=0.00e+00 OK (repack 0.50 ms)
+K=  256 N=    8 T= 51 max|ref|=1.263 max|diff|=0 rerepack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+l=0.00e+00 OK (repack 0.78 ms)
+K=  256 N=    8 T= 67 max|ref|=1.213 max|diff|=0 rel=0.00e+00 OK (repack 0.28 ms)
+K=  256 N=    8 T=128 max|ref|=1.05 max|diff|=0 rel=0.00e+00 OK (repack 0.31 ms)
+K=  512 N=   24 T=  1 max|ref|=0.9381 max|diff|=7.45e-09 rel=7.94e-09 OK (repack 0.32 ms)
+K=  512 N=   24 T=  2 max|ref|=1.036 max|diff|=0 rel=0.00e+00 OK (repack 0.24 ms)
+K=  512 N=   24 T=  3 max|ref|=1.416 max|diff|=0 rel=0.00e+00 OK (repack 0.25 ms)
+K=  512 N=   24 T=  4 max|ref|=1.194 max|diff|=0 rel=0.00e+00 OK (repack 0.41 ms)
+K=  512 N=   24 T=  5 max|ref|=1.572 max|diff|=0 rel=0.00e+00 OK (repack 0.33 ms)
+K=  512 N=   24 T=  7 max|ref|=1.225 max|diff|=0 rel=0.00e+00 OK (repack 0.24 ms)
+K=  512 N=   24 T=  8 max|ref|=1.265 max|diff|=0 rel=0.00e+00 OK (repack 0.95 ms)
+K=  512 N=   24 T= 12 max|ref|=1.198 max|diff|=0 rel=0.00e+00 OK (repack 0.24 ms)
+K=  512 N=   24 T= 28 max|ref|=1.511 max|diff|=0 rel=0.00e+00 OK (repack 0.25 ms)
+K=  512 N=   24 T= 32 max|ref|=1.498 max|diff|=0 rel=0.00e+00 OK (repack 0.26 ms)
+K=  512 N=   24 T= 51 max|ref|=1.392 max|diff|=0 rel=0.00e+00 OK (repack 0.25 ms)
+K=  512 N=   24 T= 67 max|ref|=1.527 max|diff|=0 rel=0.00e+00 OK (repack 0.28 ms)
+K=  512 N=   24 T=128 max|ref|=1.912 max|diff|=0 rel=0.00e+00 OK (repack 1.20 ms)
+fails=0
+== i8mm ROWS_MIN=1
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+K= 1024 N= 3584 T=  1 max|ref|=2.438 max|diff|=0 rel=0.00e+00 OK (repack 1.70 ms)
+K= 1024 N= 3584 T=  2 max|ref|=2.577 max|diff|=0 rel=0.00e+00 OK (repack 9.48 ms)
+K= 1024 N= 3584 T=  3 max|ref|=2.422 max|diff|=0 rel=0.00e+00 OK (repack 0.47 ms)
+K= 1024 N= 3584 T=  4 max|ref|=2.514 max|diff|=0 rel=0.00e+00 OK (repack 0.48 ms)
+K= 1024 N= 3584 T=  5 max|ref|=2.742 max|diff|=0 rel=0.00e+00 OK (repack 0.41 ms)
+K= 1024 N= 3584 T=  7 max|ref|=2.674 max|diff|=0 rel=0.00e+00 OK (repack 0.52 ms)
+K= 1024 N= 3584 T=  8 max|ref|=2.474 max|diff|=0 rel=0.00e+00 OK (repack 0.43 ms)
+K= 1024 N= 3584 T= 12 max|ref|=2.708 max|diff|=0 rel=0.00e+00 OK (repack 8.41 ms)
+K= 1024 N= 3584 T= 28 max|ref|=3.156 max|diff|=0 rel=0.00e+00 OK (repack 0.87 ms)
+K= 1024 N= 3584 T= 32 max|ref|=2.857 max|diff|=0 rel=0.00e+00 OK (repack 8.70 ms)
+K= 1024 N= 3584 T= 51 max|ref|=3.098 max|diff|=0 rel=0.00e+00 OK (repack 2.71 ms)
+K= 1024 N= 3584 T= 67 max|ref|=2.974 max|diff|=0 rel=0.00e+00 OK (repack 2.69 ms)
+K= 1024 N= 3584 T=128 max|ref|=2.897 max|diff|=0 rel=0.00e+00 OK (repack 2.18 ms)
+K= 3584 N= 1024 T=  1 max|ref|=4.144 max|diff|=0 rel=0.00e+00 OK (repack 3.32 ms)
+K= 3584 N= 1024 T=  2 max|ref|=4.374 max|diff|=0 rel=0.00e+00 OK (repack 0.57 ms)
+K= 3584 N= 1024 T=  3 max|ref|=4.099 max|diff|=0 rel=0.00e+00 OK (repack 0.40 ms)
+K= 3584 N= 1024 T=  4 max|ref|=4.557 max|diff|=0 rel=0.00e+00 OK (repack 0.41 ms)
+K= 3584 N= 1024 T=  5 max|ref|=4.136 max|diff|=0 rel=0.00e+00 OK (repack 0.66 ms)
+K= 3584 N= 1024 T=  7 max|ref|=4.993 max|diff|=0 rel=0.00e+00 OK (repack 0.55 ms)
+K= 3584 N= 1024 T=  8 max|ref|=4.648 max|diff|=0 rel=0.00e+00 OK (repack 2.73 ms)
+K= 3584 N= 1024 T= 12 max|ref|=4.989 max|diff|=0 rel=0.00e+00 OK (repack 0.58 ms)
+K= 3584 N= 1024 T= 28 max|ref|=5.127 max|diff|=0 rel=0.00e+00 OK (repack 0.85 ms)
+K= 3584 N= 1024 T= 32 max|ref|=4.667 max|diff|=0 rel=0.00e+00 OK (repack 1.63 ms)
+K= 3584 N= 1024 T= 51 max|ref|=4.905 max|diff|=0 rel=0.00e+00 OK (repack 2.25 ms)
+K= 3584 N= 1024 T= 67 max|ref|=5.106 max|diff|=0 rel=0.00e+00 OK (repack 1.48 ms)
+K= 3584 N= 1024 T=128 max|ref|=5.26 max|diff|=0 rel=0.00e+00 OK (repack 3.77 ms)
+K= 1024 N= 6144 T=  1 max|ref|=2.375 max|diff|=0 rel=0.00e+00 OK (repack 0.56 ms)
+K= 1024 N= 6144 T=  2 max|ref|=2.771 max|diff|=0 rel=0.00e+00 OK (repack 0.48 ms)
+K= 1024 N= 6144 T=  3 max|ref|=2.562 max|diff|=0 rel=0.00e+00 OK (repack 0.58 ms)
+K= 1024 N= 6144 T=  4 max|ref|=2.48 max|diff|=0 rel=0.00e+00 OK (repack 0.68 ms)
+K= 1024 N= 6144 T=  5 max|ref|=2.699 max|diff|=0 rel=0.00e+00 OK (repack 7.38 ms)
+K= 1024 N= 6144 T=  7 max|ref|=2.76 max|diff|=0 rel=0.00e+00 OK (repack 0.74 ms)
+K= 1024 N= 6144 T=  8 max|ref|=2.699 max|diff|=0 rel=0.00e+00 OK (repack 0.64 ms)
+K= 1024 N= 6144 T= 12 max|ref|=2.96 max|diff|=0 rel=0.00e+00 OK (repack 0.76 ms)
+K= 1024 N= 6144 T= 28 max|ref|=2.876 max|diff|=0 rel=0.00e+00 OK (repack 1.35 ms)
+K= 1024 N= 6144 T= 32 max|ref|=3.085 max|diff|=0 rel=0.00e+00 OK (repack 1.31 ms)
+K= 1024 N= 6144 T= 51 max|ref|=2.873 max|diff|=0 rel=0.00e+00 OK (repack 1.65 ms)
+K= 1024 N= 6144 T= 67 max|ref|=3.079 max|diff|=0 rel=0.00e+00 OK (repack 7.02 ms)
+K= 1024 N= 6144 T=128 max|ref|=3.096 max|diff|=0 rel=0.00e+00 OK (repack 4.29 ms)
+K=  256 N=    8 T=  1 max|ref|=0.5928 max|diff|=0 rel=0.00e+00 OK (repack 0.43 ms)
+K=  256 N=    8 T=  2 max|ref|=0.6063 max|diff|=0 rel=0.00e+00 OK (repack 0.34 ms)
+K=  256 N=    8 T=  3 max|ref|=0.6021 max|diff|=0 rel=0.00e+00 OK (repack 1.71 ms)
+K=  256 N=    8 T=  4 max|ref|=0.6332 max|diff|=0 rel=0.00e+00 OK (repack 0.38 ms)
+K=  256 N=    8 T=  5 max|ref|=0.7532 max|diff|=0 rel=0.00e+00 OK (repack 0.22 ms)
+K=  256 N=    8 T=  7 max|ref|=0.8445 max|diff|=0 rel=0.00e+00 OK (repack 0.20 ms)
+K=  256 N=    8 T=  8 max|ref|=0.7539 max|diff|=0 rel=0.00e+00 OK (repack 0.45 ms)
+K=  256 N=    8 T= 12 max|ref|=0.7764 max|diff|=0 rel=0.00e+00 OK (repack 0.24 ms)
+K=  256 N=    8 T= 28 max|ref|=0.7718 max|diff|=0 rel=0.00e+00 OK (repack 0.22 ms)
+K=  256 N=    8 T= 32 max|ref|=0.8648 max|diff|=0 rel=0.00e+00 OK (repack 0.26 ms)
+K=  256 N=    8 T= 51 max|ref|=1.263 max|diff|=0 rel=0.00e+00 OK (repackrepack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+repack: repack tensor  with q3_K_8x8
+ 0.24 ms)
+K=  256 N=    8 T= 67 max|ref|=1.213 max|diff|=0 rel=0.00e+00 OK (repack 0.25 ms)
+K=  256 N=    8 T=128 max|ref|=1.05 max|diff|=0 rel=0.00e+00 OK (repack 0.24 ms)
+K=  512 N=   24 T=  1 max|ref|=0.9381 max|diff|=0 rel=0.00e+00 OK (repack 0.17 ms)
+K=  512 N=   24 T=  2 max|ref|=1.036 max|diff|=0 rel=0.00e+00 OK (repack 0.28 ms)
+K=  512 N=   24 T=  3 max|ref|=1.416 max|diff|=0 rel=0.00e+00 OK (repack 0.20 ms)
+K=  512 N=   24 T=  4 max|ref|=1.194 max|diff|=0 rel=0.00e+00 OK (repack 0.88 ms)
+K=  512 N=   24 T=  5 max|ref|=1.572 max|diff|=0 rel=0.00e+00 OK (repack 0.26 ms)
+K=  512 N=   24 T=  7 max|ref|=1.225 max|diff|=0 rel=0.00e+00 OK (repack 0.30 ms)
+K=  512 N=   24 T=  8 max|ref|=1.265 max|diff|=0 rel=0.00e+00 OK (repack 0.31 ms)
+K=  512 N=   24 T= 12 max|ref|=1.198 max|diff|=0 rel=0.00e+00 OK (repack 0.66 ms)
+K=  512 N=   24 T= 28 max|ref|=1.511 max|diff|=0 rel=0.00e+00 OK (repack 0.34 ms)
+K=  512 N=   24 T= 32 max|ref|=1.498 max|diff|=0 rel=0.00e+00 OK (repack 0.30 ms)
+K=  512 N=   24 T= 51 max|ref|=1.392 max|diff|=0 rel=0.00e+00 OK (repack 0.36 ms)
+K=  512 N=   24 T= 67 max|ref|=1.527 max|diff|=0 rel=0.00e+00 OK (repack 2.32 ms)
+K=  512 N=   24 T=128 max|ref|=1.912 max|diff|=0 rel=0.00e+00 OK (repack 5.69 ms)
+fails=0
+== dotprod ROWS_MIN=2
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+K= 1024 N= 3584 T=  1 max|ref|=2.438 max|diff|=2.38e-07 rel=9.78e-08 OK (repack 2.30 ms)
+K= 1024 N= 3584 T=  2 max|ref|=2.577 max|diff|=0 rel=0.00e+00 OK (repack 0.57 ms)
+K= 1024 N= 3584 T=  3 max|ref|=2.422 max|diff|=0 rel=0.00e+00 OK (repack 0.95 ms)
+K= 1024 N= 3584 T=  4 max|ref|=2.514 max|diff|=0 rel=0.00e+00 OK (repack 8.45 ms)
+K= 1024 N= 3584 T=  5 max|ref|=2.742 max|diff|=0 rel=0.00e+00 OK (repack 8.72 ms)
+K= 1024 N= 3584 T=  7 max|ref|=2.674 max|diff|=0 rel=0.00e+00 OK (repack 0.53 ms)
+K= 1024 N= 3584 T=  8 max|ref|=2.474 max|diff|=0 rel=0.00e+00 OK (repack 8.44 ms)
+K= 1024 N= 3584 T= 12 max|ref|=2.708 max|diff|=0 rel=0.00e+00 OK (repack 0.62 ms)
+K= 1024 N= 3584 T= 28 max|ref|=3.156 max|diff|=0 rel=0.00e+00 OK (repack 0.99 ms)
+K= 1024 N= 3584 T= 32 max|ref|=2.857 max|diff|=0 rel=0.00e+00 OK (repack 1.82 ms)
+K= 1024 N= 3584 T= 51 max|ref|=3.098 max|diff|=0 rel=0.00e+00 OK (repack 1.57 ms)
+K= 1024 N= 3584 T= 67 max|ref|=2.974 max|diff|=0 rel=0.00e+00 OK (repack 2.00 ms)
+K= 1024 N= 3584 T=128 max|ref|=2.897 max|diff|=0 rel=0.00e+00 OK (repack 3.99 ms)
+K= 3584 N= 1024 T=  1 max|ref|=4.144 max|diff|=4.77e-07 rel=1.15e-07 OK (repack 0.53 ms)
+K= 3584 N= 1024 T=  2 max|ref|=4.374 max|diff|=0 rel=0.00e+00 OK (repack 0.55 ms)
+K= 3584 N= 1024 T=  3 max|ref|=4.099 max|diff|=0 rel=0.00e+00 OK (repack 1.82 ms)
+K= 3584 N= 1024 T=  4 max|ref|=4.557 max|diff|=0 rel=0.00e+00 OK (repack 0.49 ms)
+K= 3584 N= 1024 T=  5 max|ref|=4.136 max|diff|=0 rel=0.00e+00 OK (repack 5.90 ms)
+K= 3584 N= 1024 T=  7 max|ref|=4.993 max|diff|=0 rel=0.00e+00 OK (repack 0.48 ms)
+K= 3584 N= 1024 T=  8 max|ref|=4.648 max|diff|=0 rel=0.00e+00 OK (repack 0.53 ms)
+K= 3584 N= 1024 T= 12 max|ref|=4.989 max|diff|=0 rel=0.00e+00 OK (repack 2.34 ms)
+K= 3584 N= 1024 T= 28 max|ref|=5.127 max|diff|=0 rel=0.00e+00 OK (repack 1.04 ms)
+K= 3584 N= 1024 T= 32 max|ref|=4.667 max|diff|=0 rel=0.00e+00 OK (repack 1.26 ms)
+K= 3584 N= 1024 T= 51 max|ref|=4.905 max|diff|=0 rel=0.00e+00 OK (repack 2.93 ms)
+K= 3584 N= 1024 T= 67 max|ref|=5.106 max|diff|=0 rel=0.00e+00 OK (repack 3.26 ms)
+K= 3584 N= 1024 T=128 max|ref|=5.26 max|diff|=0 rel=0.00e+00 OK (repack 5.61 ms)
+K= 1024 N= 6144 T=  1 max|ref|=2.375 max|diff|=2.38e-07 rel=1.00e-07 OK (repack 0.60 ms)
+K= 1024 N= 6144 T=  2 max|ref|=2.771 max|diff|=0 rel=0.00e+00 OK (repack 0.56 ms)
+K= 1024 N= 6144 T=  3 max|ref|=2.562 max|diff|=0 rel=0.00e+00 OK (repack 0.54 ms)
+K= 1024 N= 6144 T=  4 max|ref|=2.48 max|diff|=0 rel=0.00e+00 OK (repack 0.61 ms)
+K= 1024 N= 6144 T=  5 max|ref|=2.699 max|diff|=0 rel=0.00e+00 OK (repack 0.73 ms)
+K= 1024 N= 6144 T=  7 max|ref|=2.76 max|diff|=0 rel=0.00e+00 OK (repack 0.79 ms)
+K= 1024 N= 6144 T=  8 max|ref|=2.699 max|diff|=0 rel=0.00e+00 OK (repack 5.00 ms)
+K= 1024 N= 6144 T= 12 max|ref|=2.96 max|diff|=0 rel=0.00e+00 OK (repack 1.11 ms)
+K= 1024 N= 6144 T= 28 max|ref|=2.876 max|diff|=0 rel=0.00e+00 OK (repack 1.83 ms)
+K= 1024 N= 6144 T= 32 max|ref|=3.085 max|diff|=0 rel=0.00e+00 OK (repack 1.47 ms)
+K= 1024 N= 6144 T= 51 max|ref|=2.873 max|diff|=0 rel=0.00e+00 OK (repack 3.35 ms)
+K= 1024 N= 6144 T= 67 max|ref|=3.079 max|diff|=0 rel=0.00e+00 OK (repack 3.72 ms)
+K= 1024 N= 6144 T=128 max|ref|=3.096 max|diff|=0 rel=0.00e+00 OK (repack 4.86 ms)
+K=  256 N=    8 T=  1 max|ref|=0.5928 max|diff|=0 rel=0.00e+00 OK (repack 0.24 ms)
+K=  256 N=    8 T=  2 max|ref|=0.6063 max|diff|=0 rel=0.00e+00 OK (repack 0.23 ms)
+K=  256 N=    8 T=  3 max|ref|=0.6021 max|diff|=0 rel=0.00e+00 OK (repack 0.23 ms)
+K=  256 N=    8 T=  4 max|ref|=0.6332 max|diff|=0 rel=0.00e+00 OK (repack 0.28 ms)
+K=  256 N=    8 T=  5 max|ref|=0.7532 max|diff|=0 rel=0.00e+00 OK (repack 0.20 ms)
+K=  256 N=    8 T=  7 max|ref|=0.8445 max|diff|=0 rel=0.00e+00 OK (repack 0.27 ms)
+K=  256 N=    8 T=  8 max|ref|=0.7539 max|diff|=0 rel=0.00e+00 OK (repack 1.12 ms)
+K=  256 N=    8 T= 12 max|ref|=0.7764 max|diff|=0 rel=0.00e+00 OK (repack 0.25 ms)
+K=  256 N=    8 T= 28 max|ref|=0.7718 max|diff|=0 rel=0.00e+00 OK (repack 0.20 ms)
+K=  256 N=    8 T= 32 max|ref|=0.8648 max|diff|=0 rel=0.00e+00 OK (repack 0.19 ms)
+K=  256 N=    8 T= 51 max|ref|=1.263 max|diff|=0 rerepack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+l=0.00e+00 OK (repack 0.21 ms)
+K=  256 N=    8 T= 67 max|ref|=1.213 max|diff|=0 rel=0.00e+00 OK (repack 0.19 ms)
+K=  256 N=    8 T=128 max|ref|=1.05 max|diff|=0 rel=0.00e+00 OK (repack 0.19 ms)
+K=  512 N=   24 T=  1 max|ref|=0.9381 max|diff|=7.45e-09 rel=7.94e-09 OK (repack 1.27 ms)
+K=  512 N=   24 T=  2 max|ref|=1.036 max|diff|=0 rel=0.00e+00 OK (repack 0.23 ms)
+K=  512 N=   24 T=  3 max|ref|=1.416 max|diff|=0 rel=0.00e+00 OK (repack 0.30 ms)
+K=  512 N=   24 T=  4 max|ref|=1.194 max|diff|=0 rel=0.00e+00 OK (repack 0.76 ms)
+K=  512 N=   24 T=  5 max|ref|=1.572 max|diff|=0 rel=0.00e+00 OK (repack 3.03 ms)
+K=  512 N=   24 T=  7 max|ref|=1.225 max|diff|=0 rel=0.00e+00 OK (repack 2.68 ms)
+K=  512 N=   24 T=  8 max|ref|=1.265 max|diff|=0 rel=0.00e+00 OK (repack 0.32 ms)
+K=  512 N=   24 T= 12 max|ref|=1.198 max|diff|=0 rel=0.00e+00 OK (repack 0.54 ms)
+K=  512 N=   24 T= 28 max|ref|=1.511 max|diff|=0 rel=0.00e+00 OK (repack 0.47 ms)
+K=  512 N=   24 T= 32 max|ref|=1.498 max|diff|=0 rel=0.00e+00 OK (repack 0.30 ms)
+K=  512 N=   24 T= 51 max|ref|=1.392 max|diff|=0 rel=0.00e+00 OK (repack 0.22 ms)
+K=  512 N=   24 T= 67 max|ref|=1.527 max|diff|=0 rel=0.00e+00 OK (repack 0.31 ms)
+K=  512 N=   24 T=128 max|ref|=1.912 max|diff|=0 rel=0.00e+00 OK (repack 0.34 ms)
+fails=0
+== dotprod ROWS_MIN=1
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+K= 1024 N= 3584 T=  1 max|ref|=2.438 max|diff|=0 rel=0.00e+00 OK (repack 4.48 ms)
+K= 1024 N= 3584 T=  2 max|ref|=2.577 max|diff|=0 rel=0.00e+00 OK (repack 0.48 ms)
+K= 1024 N= 3584 T=  3 max|ref|=2.422 max|diff|=0 rel=0.00e+00 OK (repack 0.46 ms)
+K= 1024 N= 3584 T=  4 max|ref|=2.514 max|diff|=0 rel=0.00e+00 OK (repack 8.32 ms)
+K= 1024 N= 3584 T=  5 max|ref|=2.742 max|diff|=0 rel=0.00e+00 OK (repack 0.48 ms)
+K= 1024 N= 3584 T=  7 max|ref|=2.674 max|diff|=0 rel=0.00e+00 OK (repack 0.50 ms)
+K= 1024 N= 3584 T=  8 max|ref|=2.474 max|diff|=0 rel=0.00e+00 OK (repack 0.51 ms)
+K= 1024 N= 3584 T= 12 max|ref|=2.708 max|diff|=0 rel=0.00e+00 OK (repack 0.61 ms)
+K= 1024 N= 3584 T= 28 max|ref|=3.156 max|diff|=0 rel=0.00e+00 OK (repack 1.81 ms)
+K= 1024 N= 3584 T= 32 max|ref|=2.857 max|diff|=0 rel=0.00e+00 OK (repack 1.14 ms)
+K= 1024 N= 3584 T= 51 max|ref|=3.098 max|diff|=0 rel=0.00e+00 OK (repack 1.72 ms)
+K= 1024 N= 3584 T= 67 max|ref|=2.974 max|diff|=0 rel=0.00e+00 OK (repack 2.75 ms)
+K= 1024 N= 3584 T=128 max|ref|=2.897 max|diff|=0 rel=0.00e+00 OK (repack 3.65 ms)
+K= 3584 N= 1024 T=  1 max|ref|=4.144 max|diff|=0 rel=0.00e+00 OK (repack 6.54 ms)
+K= 3584 N= 1024 T=  2 max|ref|=4.374 max|diff|=0 rel=0.00e+00 OK (repack 0.48 ms)
+K= 3584 N= 1024 T=  3 max|ref|=4.099 max|diff|=0 rel=0.00e+00 OK (repack 0.86 ms)
+K= 3584 N= 1024 T=  4 max|ref|=4.557 max|diff|=0 rel=0.00e+00 OK (repack 0.48 ms)
+K= 3584 N= 1024 T=  5 max|ref|=4.136 max|diff|=0 rel=0.00e+00 OK (repack 0.49 ms)
+K= 3584 N= 1024 T=  7 max|ref|=4.993 max|diff|=0 rel=0.00e+00 OK (repack 0.53 ms)
+K= 3584 N= 1024 T=  8 max|ref|=4.648 max|diff|=0 rel=0.00e+00 OK (repack 0.77 ms)
+K= 3584 N= 1024 T= 12 max|ref|=4.989 max|diff|=0 rel=0.00e+00 OK (repack 0.66 ms)
+K= 3584 N= 1024 T= 28 max|ref|=5.127 max|diff|=0 rel=0.00e+00 OK (repack 1.62 ms)
+K= 3584 N= 1024 T= 32 max|ref|=4.667 max|diff|=0 rel=0.00e+00 OK (repack 1.27 ms)
+K= 3584 N= 1024 T= 51 max|ref|=4.905 max|diff|=0 rel=0.00e+00 OK (repack 1.61 ms)
+K= 3584 N= 1024 T= 67 max|ref|=5.106 max|diff|=0 rel=0.00e+00 OK (repack 1.86 ms)
+K= 3584 N= 1024 T=128 max|ref|=5.26 max|diff|=0 rel=0.00e+00 OK (repack 5.71 ms)
+K= 1024 N= 6144 T=  1 max|ref|=2.375 max|diff|=0 rel=0.00e+00 OK (repack 6.14 ms)
+K= 1024 N= 6144 T=  2 max|ref|=2.771 max|diff|=0 rel=0.00e+00 OK (repack 1.61 ms)
+K= 1024 N= 6144 T=  3 max|ref|=2.562 max|diff|=0 rel=0.00e+00 OK (repack 2.06 ms)
+K= 1024 N= 6144 T=  4 max|ref|=2.48 max|diff|=0 rel=0.00e+00 OK (repack 0.73 ms)
+K= 1024 N= 6144 T=  5 max|ref|=2.699 max|diff|=0 rel=0.00e+00 OK (repack 0.65 ms)
+K= 1024 N= 6144 T=  7 max|ref|=2.76 max|diff|=0 rel=0.00e+00 OK (repack 1.03 ms)
+K= 1024 N= 6144 T=  8 max|ref|=2.699 max|diff|=0 rel=0.00e+00 OK (repack 4.21 ms)
+K= 1024 N= 6144 T= 12 max|ref|=2.96 max|diff|=0 rel=0.00e+00 OK (repack 0.95 ms)
+K= 1024 N= 6144 T= 28 max|ref|=2.876 max|diff|=0 rel=0.00e+00 OK (repack 2.59 ms)
+K= 1024 N= 6144 T= 32 max|ref|=3.085 max|diff|=0 rel=0.00e+00 OK (repack 2.35 ms)
+K= 1024 N= 6144 T= 51 max|ref|=2.873 max|diff|=0 rel=0.00e+00 OK (repack 5.19 ms)
+K= 1024 N= 6144 T= 67 max|ref|=3.079 max|diff|=0 rel=0.00e+00 OK (repack 2.96 ms)
+K= 1024 N= 6144 T=128 max|ref|=3.096 max|diff|=0 rel=0.00e+00 OK (repack 11.70 ms)
+K=  256 N=    8 T=  1 max|ref|=0.5928 max|diff|=0 rel=0.00e+00 OK (repack 0.58 ms)
+K=  256 N=    8 T=  2 max|ref|=0.6063 max|diff|=0 rel=0.00e+00 OK (repack 0.42 ms)
+K=  256 N=    8 T=  3 max|ref|=0.6021 max|diff|=0 rel=0.00e+00 OK (repack 0.34 ms)
+K=  256 N=    8 T=  4 max|ref|=0.6332 max|diff|=0 rel=0.00e+00 OK (repack 0.30 ms)
+K=  256 N=    8 T=  5 max|ref|=0.7532 max|diff|=0 rel=0.00e+00 OK (repack 0.31 ms)
+K=  256 N=    8 T=  7 max|ref|=0.8445 max|diff|=0 rel=0.00e+00 OK (repack 0.32 ms)
+K=  256 N=    8 T=  8 max|ref|=0.7539 max|diff|=0 rel=0.00e+00 OK (repack 0.30 ms)
+K=  256 N=    8 T= 12 max|ref|=0.7764 max|diff|=0 rel=0.00e+00 OK (repack 0.22 ms)
+K=  256 N=    8 T= 28 max|ref|=0.7718 max|diff|=0 rel=0.00e+00 OK (repack 0.25 ms)
+K=  256 N=    8 T= 32 max|ref|=0.8648 max|diff|=0 rel=0.00e+00 OK (repack 1.81 ms)
+K=  256 N=    8 T= 51 max|ref|=1.263 max|diff|=0 rel=0.00e+00 OK (repacrepack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+repack: repack tensor  with q3_K_8x4
+k 0.31 ms)
+K=  256 N=    8 T= 67 max|ref|=1.213 max|diff|=0 rel=0.00e+00 OK (repack 0.24 ms)
+K=  256 N=    8 T=128 max|ref|=1.05 max|diff|=0 rel=0.00e+00 OK (repack 0.26 ms)
+K=  512 N=   24 T=  1 max|ref|=0.9381 max|diff|=0 rel=0.00e+00 OK (repack 0.25 ms)
+K=  512 N=   24 T=  2 max|ref|=1.036 max|diff|=0 rel=0.00e+00 OK (repack 0.34 ms)
+K=  512 N=   24 T=  3 max|ref|=1.416 max|diff|=0 rel=0.00e+00 OK (repack 0.33 ms)
+K=  512 N=   24 T=  4 max|ref|=1.194 max|diff|=0 rel=0.00e+00 OK (repack 0.33 ms)
+K=  512 N=   24 T=  5 max|ref|=1.572 max|diff|=0 rel=0.00e+00 OK (repack 0.43 ms)
+K=  512 N=   24 T=  7 max|ref|=1.225 max|diff|=0 rel=0.00e+00 OK (repack 0.31 ms)
+K=  512 N=   24 T=  8 max|ref|=1.265 max|diff|=0 rel=0.00e+00 OK (repack 0.28 ms)
+K=  512 N=   24 T= 12 max|ref|=1.198 max|diff|=0 rel=0.00e+00 OK (repack 0.28 ms)
+K=  512 N=   24 T= 28 max|ref|=1.511 max|diff|=0 rel=0.00e+00 OK (repack 1.53 ms)
+K=  512 N=   24 T= 32 max|ref|=1.498 max|diff|=0 rel=0.00e+00 OK (repack 0.27 ms)
+K=  512 N=   24 T= 51 max|ref|=1.392 max|diff|=0 rel=0.00e+00 OK (repack 0.33 ms)
+K=  512 N=   24 T= 67 max|ref|=1.527 max|diff|=0 rel=0.00e+00 OK (repack 0.36 ms)
+K=  512 N=   24 T=128 max|ref|=1.912 max|diff|=0 rel=0.00e+00 OK (repack 0.38 ms)
+fails=0
